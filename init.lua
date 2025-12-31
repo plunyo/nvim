@@ -10,6 +10,9 @@ vim.opt.shiftwidth = 4        -- indentation
 vim.opt.expandtab = true      -- spaces, not tabs
 vim.opt.termguicolors = true  -- colors behave
 vim.opt.clipboard = "unnamedplus" -- sys clipboard
+vim.opt.list = true
+
+vim.opt.listchars = { tab = "→ " } -- make tab visible
 
 vim.keymap.set("n", "<leader>ff", function()
   require("telescope.builtin").find_files()

@@ -43,15 +43,23 @@ vim.lsp.enable("clangd")
 
 -- GO
 vim.lsp.config("gopls", {
-    on_attach = on_attach,
-    settings = {
-        gopls = {
-            analyses = {
-                unusedparams = true,
-                nilness = true,
-            },
-            staticcheck = true, -- optional but hella useful
-        },
+  on_attach = function(client, bufnr)
+    -- call your existing attach
+    on_attach(client, bufnr)
+
+    -- FORCE semantic tokens (neovim sometimes just shrugs otherwise)
+    if client.server_capabilities.semanticTokensProvider then
+      vim.lsp.semantic_tokens.start(bufnr, client.id)
+    end
+  end,
+  settings = {
+    gopls = {
+      analyses = {
+        unusedparams = true,
+        nilness = true,
+      },
+      staticcheck = true,
     },
+  },
 })
 vim.lsp.enable("gopls")

@@ -63,6 +63,13 @@ require("lazy").setup({
         end,
     },
 
+    -- autopairs because of course this has to be a plugin
+    {
+        "windwp/nvim-autopairs",
+        event = "InsertEnter",
+        config = true,
+    },
+
     -- masonnnnnuhhhhh i think ts is for servers
     {
         "williamboman/mason.nvim",
